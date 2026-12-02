@@ -304,7 +304,7 @@ if (( HTTPD_CHANGED )) || [[ ! -d "mod_zstd" ]]
 then
 	echo -e " \e[32mBuild mod_zstd\e[0m"
 	[[ -f ${ZSTD_VERSION}.tar.gz ]] || wget https://github.com/nono303/mod_zstd/archive/refs/tags/${ZSTD_VERSION}.tar.gz
-	rm -rf mod_zstd
+	sudo rm -rf mod_zstd
 	tar xfz ${ZSTD_VERSION}.tar.gz
 	mv mod_zstd-${ZSTD_VERSION} mod_zstd
 	cd mod_zstd
