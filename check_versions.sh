@@ -3,6 +3,13 @@
 # Set GITHUB_TOKEN to avoid GitHub API rate limits.
 set -u
 
+curl_opts=(-fsSL)
+
+if [[ "${1:-}" == "--insecure" ]]; then
+	curl_opts+=(-k)
+	shift
+fi
+
 DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 BUILD_SCRIPT="${1:-$DIR/build_apache.sh}"
 
@@ -15,19 +22,19 @@ auth=()
 
 # Latest GitHub release tag, prefix stripped by the given sed expression
 github_latest() {
-	curl -fsSL "${auth[@]}" "https://api.github.com/repos/$1/releases/latest" \
+	curl  "${curl_opts[@]}" "${auth[@]}" "https://api.github.com/repos/$1/releases/latest" \
 		| sed -n 's/.*"tag_name": *"\([^"]*\)".*/\1/p' | head -n1 | sed "$2"
 }
 
 # Latest GitHub tag (for projects without releases)
 github_latest_tag() {
-	curl -fsSL "${auth[@]}" "https://api.github.com/repos/$1/tags?per_page=100" \
+	curl  "${curl_opts[@]}" "${auth[@]}" "https://api.github.com/repos/$1/tags?per_page=100" \
 		| sed -n 's/.*"name": *"\([^"]*\)".*/\1/p' | sed "$2" | grep -E '^[0-9]+(\.[0-9]+)*$' | sort -V | tail -n1
 }
 
 # Latest version from an Apache directory listing
 apache_latest() {
-	curl -fsSL "https://dlcdn.apache.org/$1/" \
+	curl  "${curl_opts[@]}" "https://dlcdn.apache.org/$1/" \
 		| grep -oE "$2-[0-9]+(\.[0-9]+)*\.tar\.gz\"" | sed -E "s/^$2-(.*)\.tar\.gz\"/\1/" | sort -V | tail -n1
 }
 
