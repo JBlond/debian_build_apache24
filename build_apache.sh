@@ -18,7 +18,7 @@ APR_VERSION="1.7.6"
 APRU_VERSION="1.6.6"
 APRI_VERSION="1.2.2"
 ZLIB_VERSION="1.4"
-PCRE2_VERSION="10.49"
+PCRE2_VERSION="10.50"
 HTTP2_VERSION="1.71.0"
 HTTP3_VERSION="1.19.0"
 NGTCP2_VERSION="1.26.0"
@@ -253,18 +253,30 @@ cd httpd-${HTTPD_VERSION}/srclib
 # Replace a bundled srclib component when its pinned version changed.
 srclib_update() {
 	local label="$1" file="$2" url="$3" dir="$4" extracted="$5"
-	if [[ ! -f "${file}" || ! -d "${dir}" ]]
-	then
-		HTTPD_CHANGED=1
-		echo -e " \e[32mDownload ${label}\e[0m"
-		echo
-		rm -rf "${dir}"
-		[[ -f "${file}" ]] || wget -O "${file}" "${url}"
-		tar xfz "${file}"
-		mv "${extracted}" "${dir}"
-		return 0
+	local marker=".version-${dir}"
+	local version="${extracted}"
+	local stage="${dir}.new"
+
+	if [[ -d "$dir" && -f "$marker" ]]; then
+		if [[ "$(<"$marker")" == "$version" ]]; then
+			echo -e "✅ \e[32m${label}\e[0m"
+			return 0
+		fi
 	fi
-	echo -e "✅ \e[32m${label}\e[0m"
+
+	HTTPD_CHANGED=1
+
+	echo -e " \e[32mDownload ${label}\e[0m"
+
+	fetch "$url" "$file" "$extracted"
+
+	rm -rf -- "$stage"
+	mv -- "$extracted" "$stage"
+
+	rm -rf -- "$dir"
+	mv -- "$stage" "$dir"
+
+	printf '%s\n' "$version" > "$marker"
 }
 
 srclib_update APR "${APR_FILE}" https://dlcdn.apache.org/apr/${APR_FILE} apr apr-${APR_VERSION}
