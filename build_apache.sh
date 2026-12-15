@@ -46,8 +46,32 @@ export CXX="ccache g++"
 # Granular builds: a component is (re)built only when no ".installed-<name>-<version>"
 # marker exists (i.e. its pinned version changed or it never finished installing).
 # A rebuilt dependency forces its dependents and finally httpd to be recompiled.
-needs_build() { [[ ! -f "${HOME}/apache24/.installed-$1-$2" ]]; }
-mark_built() { touch "${HOME}/apache24/.installed-$1-$2"; }
+needs_build() {
+	local name="$1" version="$2"
+	shift 2
+
+	local marker="${HOME}/apache24/.installed-${name}-${version}"
+	local dependencies="$*"
+
+	[[ ! -f "$marker" ]] && return 0
+	[[ "$(cat "$marker")" != "$dependencies" ]]
+}
+
+mark_built() {
+	local name="$1" version="$2"
+	shift 2
+
+	local marker="${HOME}/apache24/.installed-${name}-${version}"
+	local old_marker
+
+	for old_marker in "${HOME}/apache24/.installed-${name}-"*; do
+		if [[ -f "$old_marker" && "$old_marker" != "$marker" ]]; then
+			rm -f -- "$old_marker"
+		fi
+	done
+
+	printf '%s\n' "$*" > "$marker"
+}
 fetch() {
 	local url="$1" archive="$2" dir="$3"
 	local tmp="${archive}.part"
