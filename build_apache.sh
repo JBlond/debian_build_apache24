@@ -300,15 +300,14 @@ else
 fi
 
 cd "${HOME}/apache24"
-if (( HTTPD_CHANGED )) || [[ ! -d "mod_zstd" ]]
+if (( HTTPD_CHANGED )) || needs_build mod_zstd "${ZSTD_VERSION}"
 then
 	echo -e " \e[32mBuild mod_zstd\e[0m"
-	[[ -f ${ZSTD_VERSION}.tar.gz ]] || wget https://github.com/nono303/mod_zstd/archive/refs/tags/${ZSTD_VERSION}.tar.gz
-	sudo rm -rf mod_zstd
-	tar xfz ${ZSTD_VERSION}.tar.gz
-	mv mod_zstd-${ZSTD_VERSION} mod_zstd
-	cd mod_zstd
+	rm -f -- .installed-mod_zstd-*
+	fetch "https://github.com/nono303/mod_zstd/archive/refs/tags/${ZSTD_VERSION}.tar.gz" "mod_zstd-${ZSTD_VERSION}.tar.gz" "mod_zstd-${ZSTD_VERSION}"
+	cd "mod_zstd-${ZSTD_VERSION}"
 	sudo /opt/apache2/bin/apxs -cia mod_zstd.c -lzstd
+	mark_built mod_zstd "${ZSTD_VERSION}"
 else
 	echo -e "✅ \e[32mmod_zstd\e[0m"
 fi
