@@ -48,7 +48,27 @@ export CXX="ccache g++"
 # A rebuilt dependency forces its dependents and finally httpd to be recompiled.
 needs_build() { [[ ! -f "${HOME}/apache24/.installed-$1-$2" ]]; }
 mark_built() { touch "${HOME}/apache24/.installed-$1-$2"; }
-fetch() { [[ -f "$2" ]] || wget -O "$2" "$1"; [[ -d "$3" ]] || tar xfz "$2"; }
+fetch() {
+	local url="$1" archive="$2" dir="$3"
+	local tmp="${archive}.part"
+
+	if [[ ! -f "$archive" ]]; then
+		rm -f -- "$tmp"
+		wget -O "$tmp" "$url"
+		mv -f -- "$tmp" "$archive"
+	fi
+
+	if [[ ! -d "$dir" ]]; then
+		if ! tar -tzf "$archive" >/dev/null; then
+			rm -f -- "$archive"
+			printf 'ERROR: Invalid archive: %s\n' "$archive" >&2
+			return 1
+		fi
+
+		tar -xzf "$archive"
+	fi
+}
+
 SSL_CHANGED=0
 HTTP3_CHANGED=0
 JANSON_CHANGED=0
