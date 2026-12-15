@@ -51,6 +51,7 @@ mark_built() { touch "${HOME}/apache24/.installed-$1-$2"; }
 fetch() {
 	local url="$1" archive="$2" dir="$3"
 	local tmp="${archive}.part"
+	local stage="${dir}.extracting"
 
 	if [[ ! -f "$archive" ]] || ! tar -tzf "$archive" >/dev/null 2>&1; then
 		rm -f -- "$tmp"
@@ -62,7 +63,7 @@ fetch() {
 
 		if ! tar -tzf "$tmp" >/dev/null 2>&1; then
 			rm -f -- "$tmp"
-			printf 'ERROR: Invalid archive: %s\n' "$archive" >&2
+			printf 'ERROR: Invalid archive: %s\n' "$tmp" >&2
 			return 1
 		fi
 
@@ -70,7 +71,15 @@ fetch() {
 	fi
 
 	if [[ ! -d "$dir" ]]; then
-		tar -xzf "$archive"
+		rm -rf -- "$stage"
+		mkdir -p -- "$stage"
+
+		if ! tar -xzf "$archive" -C "$stage" --strip-components=1; then
+			rm -rf -- "$stage"
+			return 1
+		fi
+
+		mv -- "$stage" "$dir"
 	fi
 }
 
