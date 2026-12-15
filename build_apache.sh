@@ -52,19 +52,24 @@ fetch() {
 	local url="$1" archive="$2" dir="$3"
 	local tmp="${archive}.part"
 
-	if [[ ! -f "$archive" ]]; then
+	if [[ ! -f "$archive" ]] || ! tar -tzf "$archive" >/dev/null 2>&1; then
 		rm -f -- "$tmp"
-		wget -O "$tmp" "$url"
-		mv -f -- "$tmp" "$archive"
-	fi
 
-	if [[ ! -d "$dir" ]]; then
-		if ! tar -tzf "$archive" >/dev/null; then
-			rm -f -- "$archive"
+		if ! wget -O "$tmp" "$url"; then
+			rm -f -- "$tmp"
+			return 1
+		fi
+
+		if ! tar -tzf "$tmp" >/dev/null 2>&1; then
+			rm -f -- "$tmp"
 			printf 'ERROR: Invalid archive: %s\n' "$archive" >&2
 			return 1
 		fi
 
+		mv -f -- "$tmp" "$archive"
+	fi
+
+	if [[ ! -d "$dir" ]]; then
 		tar -xzf "$archive"
 	fi
 }
