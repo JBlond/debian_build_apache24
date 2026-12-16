@@ -319,7 +319,7 @@ then
 		--with-jansson=/opt/jansson/ --enable-md \
 		--with-included-apr --enable-nonportable-atomics=yes
 
-	patch -R -s -f --dry-run server/main.c < ~/debian_build_apache24/info.diff >/dev/null 2>&1 || patch server/main.c < ~/debian_build_apache24/info.diff
+	patch -R -s -f --dry-run server/main.c < ~/debian_build_apache24/patch/info.diff >/dev/null 2>&1 || patch server/main.c < ~/debian_build_apache24/patch/info.diff
 	make -j2
 	sudo make install
 	mark_built httpd "${HTTPD_VERSION}"
