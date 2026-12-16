@@ -40,7 +40,6 @@ In the httpd configure option delete `--enable-nonportable-atomics=yes`
 
 look for several /opt/openssl/lib64 in the ldflags and remove the 64
 
-
 Patches are more than welcome to have that in a single script. Fork this repo and open a PR.
 </details>
 
