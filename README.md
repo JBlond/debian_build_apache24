@@ -1,6 +1,6 @@
 # Build last apache2.4.x + mod fcgid + OpenSSL LTS
 
-Build apache 2.4 on debian from scratch with a semi automatic setup. Since OpenSSL 3.0.x this works only on x86_64 Systems. 32 bit is no longer supported.
+Build Apache 2.4 on Debian from scratch with a semi-automatic setup. Since OpenSSL 3.0.x this works only on x86_64 Systems. 32 bit is no longer supported.
 
 ```bash
 #clone
@@ -19,14 +19,14 @@ Use the make script
  make purge         Removes everything from this on the system.
  make install       install as daemon
  make uninstall     uninstall daemon
- make update        update from the sources and install as daemon
+ make update        update from the sources and installs as a daemon
  make graceful      graceful apache restart
- make stop          stops apache
- make start         starts apache
- make checksyntax   apache config syntax check
+ make stop          stops Apache
+ make start         starts Apache
+ make checksyntax   Apache config syntax check
 ```
 
-The new apache will be installed in /opt/apache2
+The new Apache will be installed in `/opt/apache2`
 
 ### Raspberry PI note or 32bit / x86 builds
 
@@ -34,9 +34,9 @@ The new apache will be installed in /opt/apache2
 
 In order to get this build working on a raspberry pi your need to delete two parameters in build_apache.sh
 
-in the openssl config options delete `enable-ec_nistp_64_gcc_128`
+In the openssl config options delete `enable-ec_nistp_64_gcc_128`
 
-in the httpd configure option delete `--enable-nonportable-atomics=yes`
+In the httpd configure option delete `--enable-nonportable-atomics=yes`
 
 look for several /opt/openssl/lib64 in the ldflags and remove the 64
 
@@ -47,17 +47,17 @@ Patches are more than welcome to have that in a single script. Fork this repo an
 ## Manage the Service
 
 ```BASH
-# To start apache
+# To start Apache
 sudo /opt/apache2/bin/httpd -k start
 
-# To stop apache
+# To stop Apache
 sudo /opt/apache2/bin/httpd -k stop
 
-# To restart apache
+# To restart Apache
 sudo /opt/apache2/bin/httpd -k graceful
 ```
 
-## troubleshooting apache config
+## troubleshooting Apache config
 
 ```BASH
 sudo /opt/apache2/bin/httpd -S
@@ -69,14 +69,14 @@ sudo /opt/apache2/bin/httpd -S
 systemctl status apachectl
 ```
 
-## Bulltet proof SSL Configuration
+## Bulltetproof SSL Configuration
 
 - [SSL config](https://raw.githubusercontent.com/JBlond/debian_build_apache24/refs/heads/master/config/ssl.conf)
-- [SSL TR-03116-4 Apache config from Bundesamts für Sicherheit in der Informationstechnik (BSI)](https://raw.githubusercontent.com/JBlond/debian_build_apache24/master/config/ssl-bsi-tr-03116-4.conf)
+- [SSL TR-03116-4 Apache config from Bundesamt für Sicherheit in der Informationstechnik (BSI)](https://raw.githubusercontent.com/JBlond/debian_build_apache24/master/config/ssl-bsi-tr-03116-4.conf)
 
 ## httpd apache MPMs
 
-This builds all available mpms. You can load them in httpd.conf. event mpm is loaded set in httpd.conf by this script. There can be only one mpm at the time. It is not advised to change the mpm during restart. For that stop and start apache.
+This builds all available MPMs. You can load them in httpd.conf. event MPM is loaded set in httpd.conf by this script. There can be only one MPM a time. It is not advised to change the MPM during a restart. For that stop, and start Apache.
 
 <details><summery>Local the MPM's</summery><br>
 
@@ -94,10 +94,10 @@ LoadModule mpm_prefork_module modues/mod_mpm_prefork.so
 
 Event MPM depends on APR's atomic compare-and-swap operations for thread synchronization (`--enable-nonportable-atomics=yes`). This will cause APR to implement atomic operations using efficient opcodes not available in older CPUs.
 
-## Third party modules
+## Third-party modules
 
 - mod_fcgid
-- mod_xsendfiles [code](https://github.com/nmaier/mod_xsendfile)
+- mod_xsendfiles [code](https://github.com/JBlond/mod_xsendfile)
 - mod_zstd
 
 ## mod_h[ttp]2
@@ -106,7 +106,7 @@ Event MPM depends on APR's atomic compare-and-swap operations for thread synchro
 LoadModule http2_module modules/mod_http2.so
 ```
 
-By default, the HTTP/2 protocol is not enabled anywhere in your server.
+By default, the HTTP/2 protocol is not enabled anywhere on your server.
 You can add this for the server in general or for specific vhosts.
 
 ```ini
@@ -132,8 +132,8 @@ DeflateCompressionLevel 9
 
 ## mod_zstd
 
-Zstd compression with brotli as fallback , Suggest you to Br zstd choose one , more information see <https://github.com/facebook/zstd/blob/dev/README.md>
-Only us project Is the first support zstd !
+Zstd compression with brotli as fallback, Suggest you to Br zstd choose one, more information, see <https://github.com/facebook/zstd/blob/dev/README.md>
+Only our project Is the first support zstd!
 
 ```xml
 LoadModule zstd_module modules/mod_zstd.so
