@@ -1,4 +1,4 @@
-# Build last apache2.4.x + mod fcgid + OpenSSL LTS 
+# Build last apache2.4.x + mod fcgid + OpenSSL LTS
 
 Build apache 2.4 on debian from scratch with a semi automatic setup. Since OpenSSL 3.0.x this works only on x86_64 Systems. 32 bit is no longer supported.
 
@@ -138,23 +138,37 @@ Only us project Is the first support zstd !
 ```xml
 LoadModule zstd_module modules/mod_zstd.so
 <Ifmodule mod_zstd.c>
-ZstdCompressionLevel 18
-AddOutputFilterByType ZSTD_COMPRESS text/plan text/html text/css application/wasm
- application/x-javascript application/json application/x-font-ttf application/vnd.ms-fontobject
-AddOutputFilter ZSTD_COMPRESS js css wasm hdr cr3
+        ZstdCompressionLevel 18
+        AddOutputFilterByType ZSTD_COMPRESS text/plan text/html text/css application/wasm application/x-javascript application/json application/x-font-ttf application/vnd.ms-fontobject
+        AddOutputFilter ZSTD_COMPRESS js css wasm hdr cr3
+        ZstdAlterETag AddSuffix
 </Ifmodule>
 ```
 
 ### all combined
 
-```xml
-Addtype font/truetype .ttf
+```apache
+AddType font/ttf .ttf
 AddType image/x-icon .ico
-<IfModule mod_deflate.c>
-        AddOutputFilterByType ZSTD_COMPRESS;BROTLI_COMPRESS;DEFLATE text/html text/plain text/xml text/php text/css text/js text/javascript text/javascript-x application/x-javascript font/truetype
-        AddOutputFilterByType ZSTD_COMPRESS;BROTLI_COMPRESS;DEFLATE application/javascript
-        AddOutputfilterByType ZSTD_COMPRESS;BROTLI_COMPRESS;DEFLATE application/vnd.mozilla.xul+xml
-        DeflateCompressionLevel 9
+
+<IfModule zstd_module>
+    ZstdCompressionLevel 18
+    ZstdAlterETag AddSuffix
+</IfModule>
+
+<IfModule brotli_module>
+    BrotliCompressionQuality 5
+    BrotliAlterETag AddSuffix
+</IfModule>
+
+<IfModule deflate_module>
+    DeflateCompressionLevel 6
+</IfModule>
+
+<IfModule filter_module>
+    AddOutputFilterByType ZSTD_COMPRESS;BROTLI_COMPRESS;DEFLATE text/html text/plain text/xml text/css text/javascript
+    AddOutputFilterByType ZSTD_COMPRESS;BROTLI_COMPRESS;DEFLATE application/javascript application/x-javascript application/json application/xml application/rss+xml
+    AddOutputFilterByType ZSTD_COMPRESS;BROTLI_COMPRESS;DEFLATE application/vnd.mozilla.xul+xml font/ttf
 </IfModule>
 ```
 
