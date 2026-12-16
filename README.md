@@ -32,7 +32,7 @@ The new Apache will be installed in `/opt/apache2`
 
 <details><summery>Changes needed</summery>
 
-In order to get this build working on a raspberry pi your need to delete two parameters in build_apache.sh
+In order to get this build working on a raspberry pi your need to delete two parameters in scripts/build_apache.sh
 
 In the openssl config options delete `enable-ec_nistp_64_gcc_128`
 

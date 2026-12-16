@@ -1,10 +1,11 @@
 #!/bin/bash
+SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 read -r -p "Are you sure to purge everything from this on your system. Including Your config. Maybe also your document root.? [Y/n]" response
 response=${response,,} # tolower
 if [[ $response =~ ^(yes|y| ) ]] || [[ -z $response ]]; then
 	sudo /opt/apache2/bin/httpd -k stop
-	./uninstall_daemon.sh
-	./clean.sh
+	"$SCRIPT_DIR/uninstall_daemon.sh"
+	"$SCRIPT_DIR/clean.sh"
 	sudo rm -rf /opt/apache2/
 	sudo rm -rf /opt/brotli
 	sudo rm -rf /opt/curl

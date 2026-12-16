@@ -10,40 +10,40 @@ help:
 .PHONY: prepare
 ##prepare: prepares the system for building
 prepare:
-	@./preparesystem.sh
+	@./scripts/preparesystem.sh
 
 .PHONY: build
 ##build: build from sources, but no daemon installation
 build:
 	@echo "Build"
-	@./build_apache.sh
+	@./scripts/build_apache.sh
 
 .PHONY: clean # clear build artifacts
 ##clean: clear build artifacts
 clean:
-	@./clean.sh
+	@./scripts/clean.sh
 
 .PHONY: purge
 ##purge: Removes everything from this on the system.
 purge:
-	@./purge.sh
+	@./scripts/purge.sh
 
 .PHONY: install
 ##install: install as daemon
 install:
 	@echo "Install as daemon"
-	@./install_as_daemon.sh
+	@./scripts/install_as_daemon.sh
 
 .PHONY: uninstall
 ##uninstall: uninstall daemon
 uninstall:
 	@echo "Uninstall daemon"
-	@./uninstall_daemon.sh
+	@./scripts/uninstall_daemon.sh
 
 .PHONY: update
 ##update: update from the sources and install as daemon
 update:
-	@./update.sh
+	@./scripts/update.sh
 
 .PHONY: graceful
 ##graceful: graceful apache restart
