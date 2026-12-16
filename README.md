@@ -137,10 +137,10 @@ Only our project Is the first support zstd!
 ```xml
 LoadModule zstd_module modules/mod_zstd.so
 <Ifmodule mod_zstd.c>
-        ZstdCompressionLevel 18
-        AddOutputFilterByType ZSTD_COMPRESS text/plan text/html text/css application/wasm application/x-javascript application/json application/x-font-ttf application/vnd.ms-fontobject
-        AddOutputFilter ZSTD_COMPRESS js css wasm hdr cr3
-        ZstdAlterETag AddSuffix
+    ZstdCompressionLevel 18
+    AddOutputFilterByType ZSTD_COMPRESS text/plan text/html text/css application/wasm application/x-javascript application/json application/x-font-ttf application/vnd.ms-fontobject
+    AddOutputFilter ZSTD_COMPRESS js css wasm hdr cr3
+    ZstdAlterETag AddSuffix
 </Ifmodule>
 ```
 
