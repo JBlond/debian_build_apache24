@@ -95,9 +95,9 @@ Event MPM depends on APR's atomic compare-and-swap operations for thread synchro
 
 ## Third-party modules
 
-- mod_fcgid
+- mod_fcgid [code](https://github.com/apache/httpd-mod_fcgid)
 - mod_xsendfiles [code](https://github.com/JBlond/mod_xsendfile)
-- mod_zstd
+- mod_zstd [code](https://github.com/nono303/mod_zstd)
 
 ## mod_h[ttp]2
 
