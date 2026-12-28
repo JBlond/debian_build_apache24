@@ -19,13 +19,9 @@ ${SUDO} apt-get update
 ### Install PHP as CGI
 
 ```bash
-sudo apt install php7.4-cgi php7.4-cli php7.4-common php7.4-curl php7.4-gd php7.4-json php7.4-mbstring php7.4-mysql php7.4-opcache php7.4-readline php7.4-xml php7.4-zip php7.4-redis
-# OR 8.0 or both ;)
-sudo apt install php8.0-cgi php8.0-cli php8.0-common php8.0-curl php8.0-gd php-json php8.0-mbstring php8.0-mysql php8.0-opcache php8.0-readline php8.0-xml php8.0-zip php8.0-redis
-## or even more
-sudo apt install php8.1-cgi php8.1-cli php8.1-common php8.1-curl php8.1-gd php-json php8.1-mbstring php8.1-mysql php8.1-opcache php8.1-readline php8.1-xml php8.1-zip php8.1-redis
-## or even more
 sudo apt install php8.3-cgi php8.3-cli php8.3-common php8.3-curl php8.3-gd php-json php8.3-mbstring php8.3-mysql php8.3-opcache php8.3-readline php8.3-xml php8.3-zip php8.3-redis
+# OR 8.3 and 8.6 ;)
+sudo apt install php8.6-cgi php8.6-cli php8.6-common php8.6-curl php8.6-gd php-json php8.6-mbstring php8.6-mysql php8.6-readline php8.6-xml php8.6-zip php8.6-redis
 ```
 
 #### Change the default interpreter for composer after that
